@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Genio — Tapicería de Autor | Asunción, Paraguay</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE4;
+    --warm-white: #FAF7F2;
+    --gold: #B8924A;
+    --gold-light: #D4A96A;
+    --dark: #1C1510;
+    --brown: #3D2B1F;
+    --taupe: #8C7B6B;
+    --rust: #9B4E2E;
+    --shadow: rgba(28,21,16,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(245,239,228,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,146,74,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--dark);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream) !important;
+    background: var(--dark);
+    padding: 0.6rem 1.4rem;
+    border-radius: 1px;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold) !important; color: var(--cream) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 5rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-text {
+    padding: 6rem 4rem 6rem 8rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--dark);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--taupe);
+    max-width: 38ch;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: var(--dark);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border-radius: 1px;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+
+  .btn-secondary {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s;
+  }
+
+  .btn-secondary:hover { color: var(--gold); }
+  .btn-secondary::after { content: '→'; }
+
+  .hero-visual {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .hero-img-wrap {
+    position: absolute;
+    inset: 0;
+    background: var(--brown);
+    opacity: 0;
+    animation: fadeIn 1.2s 0.3s forwards;
+  }
+
+  /* Simulated hero image with gradient */
+  .hero-img-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(184,146,74,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(155,78,46,0.2) 0%, transparent 50%),
+      linear-gradient(160deg, #2A1F15 0%, #3D2B1F 40%, #1C1510 100%);
+  }
+
+  .hero-fabric {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(184,146,74,0.03) 2px,
+        rgba(184,146,74,0.03) 4px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 2px,
+        rgba(184,146,74,0.03) 2px,
+        rgba(184,146,74,0.03) 4px
+      );
+  }
+
+  .hero-sofa-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12rem;
+    opacity: 0.08;
+    color: var(--gold);
+    user-select: none;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 3rem;
+    left: 3rem;
+    background: rgba(245,239,228,0.1);
+    border: 1px solid rgba(184,146,74,0.3);
+    backdrop-filter: blur(8px);
+    padding: 1.5rem 2rem;
+    border-radius: 2px;
+  }
+
+  .hero-badge .years {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .hero-badge .label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,239,228,0.6);
+    margin-top: 0.3rem;
+  }
+
+  .hero-scrollline {
+    position: absolute;
+    bottom: 2rem;
+    right: 50%;
+    transform: translateX(50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(245,239,228,0.4);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .scrollline-bar {
+    width: 1px;
+    height: 3rem;
+    background: linear-gradient(to bottom, rgba(184,146,74,0.6), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ── STRIP ── */
+  .strip {
+    background: var(--dark);
+    padding: 1.2rem 0;
+    overflow: hidden;
+  }
+
+  .strip-inner {
+    display: flex;
+    gap: 4rem;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+
+  .strip-item {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .strip-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 0; }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── SERVICIOS ── */
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border: 1px solid rgba(184,146,74,0.2);
+  }
+
+  .servicio-card {
+    padding: 2.5rem 1.8rem;
+    border-right: 1px solid rgba(184,146,74,0.2);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.4s;
+  }
+
+  .servicio-card:last-child { border-right: none; }
+
+  .servicio-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .servicio-card:hover { background: var(--warm-white); }
+  .servicio-card:hover::before { transform: scaleX(1); }
+
+  .servicio-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(184,146,74,0.15);
+    line-height: 1;
+    margin-bottom: 1.2rem;
+  }
+
+  .servicio-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .servicio-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 0.8rem;
+  }
+
+  .servicio-desc {
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--taupe);
+  }
+
+  /* ── CATÁLOGO ── */
+  .catalogo-section {
+    background: var(--warm-white);
+    position: relative;
+  }
+
+  .catalogo-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 0;
+    margin-top: 3rem;
+    border-bottom: 1px solid rgba(184,146,74,0.2);
+    margin-bottom: 3rem;
+  }
+
+  .filter-tab {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    padding: 0.8rem 1.8rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    margin-bottom: -1px;
+  }
+
+  .filter-tab.active, .filter-tab:hover {
+    color: var(--dark);
+    border-bottom-color: var(--gold);
+  }
+
+  .productos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .producto-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+    cursor: pointer;
+    group: true;
+  }
+
+  .producto-card:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .producto-visual {
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .producto-card:first-child .producto-visual {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 480px;
+  }
+
+  .producto-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+
+  .producto-card:hover .producto-bg {
+    transform: scale(1.05);
+  }
+
+  /* Unique gradient per product */
+  .p1 .producto-bg { background: linear-gradient(135deg, #2A1F15 0%, #4A3528 50%, #6B4C35 100%); }
+  .p2 .producto-bg { background: linear-gradient(135deg, #1A2535 0%, #2C3E55 50%, #3D5A7A 100%); }
+  .p3 .producto-bg { background: linear-gradient(135deg, #251A0F 0%, #4A2C14 50%, #7A4A28 100%); }
+  .p4 .producto-bg { background: linear-gradient(135deg, #1A2018 0%, #2D3D28 50%, #4A6040 100%); }
+  .p5 .producto-bg { background: linear-gradient(135deg, #201A12 0%, #3D2E1A 50%, #6B5030 100%); }
+
+  .producto-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 20px,
+      rgba(255,255,255,0.02) 20px, rgba(255,255,255,0.02) 21px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 20px,
+      rgba(255,255,255,0.02) 20px, rgba(255,255,255,0.02) 21px
+    );
+  }
+
+  .producto-emoji {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5rem;
+    opacity: 0.15;
+  }
+
+  .producto-card:first-child .producto-emoji { font-size: 9rem; }
+
+  .producto-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(28,21,16,0.9) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+  }
+
+  .producto-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+
+  .producto-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .producto-card:first-child .producto-name { font-size: 2.2rem; }
+
+  .producto-price {
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: rgba(245,239,228,0.6);
+  }
+
+  .producto-hover {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: var(--gold);
+    color: var(--cream);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s;
+  }
+
+  .producto-card:hover .producto-hover {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* ── INNOVACIONES ── */
+  .innovaciones-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .innov-card {
+    background: var(--dark);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .innov-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+  }
+
+  .innov-icon { font-size: 2.5rem; margin-bottom: 1.2rem; display: block; }
+
+  .innov-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+    font-style: italic;
+  }
+
+  .innov-desc {
+    font-size: 0.82rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--taupe);
+    margin-bottom: 1rem;
+  }
+
+  .innov-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(184,146,74,0.4);
+    padding: 0.3rem 0.8rem;
+  }
+
+  .innov-text-side .section-title { margin-bottom: 1.5rem; }
+
+  .innov-desc-main {
+    font-size: 0.92rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--taupe);
+    margin-bottom: 2rem;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(184,146,74,0.2);
+  }
+
+  .stat { text-align: left; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-top: 0.3rem;
+  }
+
+  /* ── MATERIALES ── */
+  .materiales-section { background: var(--dark); }
+
+  .materiales-section .section-label { color: var(--gold); }
+  .materiales-section .section-title { color: var(--cream); }
+  .materiales-section .section-title em { color: var(--gold); }
+
+  .materiales-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin-top: 4rem;
+    background: rgba(184,146,74,0.1);
+  }
+
+  .material-item {
+    background: var(--dark);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .material-item:hover { background: #251A10; }
+
+  .material-swatch {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(184,146,74,0.2);
+  }
+
+  .sw1 { background: linear-gradient(135deg, #8B4513, #D2691E); }
+  .sw2 { background: linear-gradient(135deg, #2F4F4F, #4A7C7C); }
+  .sw3 { background: linear-gradient(135deg, #F5F5DC, #DDD8C4); }
+  .sw4 { background: linear-gradient(135deg, #1C1C1C, #404040); }
+  .sw5 { background: linear-gradient(135deg, #8B1A1A, #CC3333); }
+  .sw6 { background: linear-gradient(135deg, #D2B48C, #C19A6B); }
+  .sw7 { background: linear-gradient(135deg, #4A3728, #7A5C45); }
+  .sw8 { background: linear-gradient(135deg, #2C2C54, #4A4A8A); }
+
+  .material-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+
+  .material-type {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--taupe);
+  }
+
+  /* ── PRECIOS ── */
+  .precios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .precio-card {
+    padding: 3rem 2.5rem;
+    border: 1px solid rgba(184,146,74,0.2);
+    position: relative;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background: var(--warm-white);
+  }
+
+  .precio-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 40px rgba(184,146,74,0.1);
+  }
+
+  .precio-card.featured {
+    background: var(--dark);
+    border-color: var(--gold);
+  }
+
+  .precio-card.featured .precio-name,
+  .precio-card.featured .precio-value,
+  .precio-card.featured .precio-item { color: var(--cream); }
+  .precio-card.featured .precio-desc { color: var(--taupe); }
+
+  .featured-label {
+    position: absolute;
+    top: -0.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--cream);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.25rem 1rem;
+    white-space: nowrap;
+  }
+
+  .precio-icon { font-size: 2rem; margin-bottom: 1.5rem; display: block; }
+
+  .precio-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .precio-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+    line-height: 1;
+  }
+
+  .precio-desc {
+    font-size: 0.75rem;
+    color: var(--taupe);
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .precio-divider {
+    height: 1px;
+    background: rgba(184,146,74,0.2);
+    margin-bottom: 1.5rem;
+  }
+
+  .precio-list { list-style: none; }
+
+  .precio-item {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--dark);
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .precio-item::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 500;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  /* ── CONTACTO ── */
+  .contacto-section {
+    background: var(--brown);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contacto-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(184,146,74,0.03) 40px,
+      rgba(184,146,74,0.03) 41px
+    );
+  }
+
+  .contacto-section .section-label { color: var(--gold-light); }
+  .contacto-section .section-title { color: var(--cream); }
+
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    margin-top: 4rem;
+  }
+
+  .contacto-info { position: relative; z-index: 1; }
+
+  .contacto-desc {
+    font-size: 0.92rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(245,239,228,0.7);
+    margin-bottom: 3rem;
+  }
+
+  .contacto-items { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .contacto-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .contacto-item-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(184,146,74,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contacto-item-text .label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+  }
+
+  .contacto-item-text .value {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+
+  .contacto-form { position: relative; z-index: 1; }
+
+  .form-group { margin-bottom: 1.5rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(184,146,74,0.2);
+    padding: 0.85rem 1rem;
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    transition: border-color 0.3s;
+    outline: none;
+    border-radius: 1px;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-group select option { background: var(--brown); }
+
+  .form-group textarea { height: 120px; resize: none; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-submit:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 3rem 0 2rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4rem 2rem;
+    border-bottom: 1px solid rgba(184,146,74,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .footer-logo span { color: var(--gold); font-style: italic; }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    padding: 1.5rem 4rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 0.7rem;
+    color: rgba(140,123,107,0.5);
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(184,146,74,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--taupe);
+    text-decoration: none;
+    transition: all 0.3s;
+    border-radius: 1px;
+  }
+
+  .social-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* WhatsApp float */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    text-decoration: none;
+    z-index: 200;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: pulse 2s infinite;
+  }
+
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 0.8; transform: scaleY(1.2); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.6); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .hero-text { padding: 7rem 3rem 4rem; }
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .container { padding: 0 2rem; }
+    .servicios-grid { grid-template-columns: repeat(2, 1fr); border: none; }
+    .servicio-card { border: 1px solid rgba(184,146,74,0.2); }
+    .productos-grid { grid-template-columns: 1fr 1fr; }
+    .producto-card:first-child { grid-column: span 2; grid-row: span 1; }
+    .innovaciones-wrap { grid-template-columns: 1fr; }
+    .materiales-grid { grid-template-columns: repeat(2, 1fr); }
+    .precios-grid { grid-template-columns: 1fr; }
+    .contacto-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .footer-inner { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-bottom { flex-direction: column; gap: 1rem; }
+  }
+
+  @media (max-width: 640px) {
+    .productos-grid { grid-template-columns: 1fr; }
+    .producto-card:first-child { grid-column: span 1; }
+    .stats-row { flex-wrap: wrap; gap: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .strip-inner { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">El <span>Genio</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#innovaciones">Innovaciones</a></li>
+    <li><a href="#materiales">Materiales</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#contacto" class="nav-cta">Cotizar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Asunción, Paraguay — Desde 1960</p>
+    <h1 class="hero-title">
+      Arte en cada<br>
+      <em>pieza tapizada</em>
+    </h1>
+    <p class="hero-desc">
+      Más de 65 años transformando muebles con maestría artesanal. 
+      Diseños exclusivos, materiales premium y la pasión de quien convierte 
+      la visión del cliente en una obra única.
+    </p>
+    <div class="hero-actions">
+      <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+      <a href="#contacto" class="btn-secondary">Solicitar cotización</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <div class="hero-img-bg"></div>
+      <div class="hero-fabric"></div>
+      <div class="hero-sofa-icon">🛋️</div>
+      <div class="hero-badge">
+        <div class="years">65+</div>
+        <div class="label">Años de trayectoria</div>
+      </div>
+    </div>
+    <div class="hero-scrollline">
+      <div class="scrollline-bar"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item"><span class="strip-dot"></span> Productos nuevos</div>
+    <div class="strip-item"><span class="strip-dot"></span> Retapizados</div>
+    <div class="strip-item"><span class="strip-dot"></span> Restauraciones</div>
+    <div class="strip-item"><span class="strip-dot"></span> Transformaciones</div>
+    <div class="strip-item"><span class="strip-dot"></span> Innovaciones</div>
+    <div class="strip-item"><span class="strip-dot"></span> Todo sobre pedido</div>
+    <div class="strip-item"><span class="strip-dot"></span> Materiales importados</div>
+    <div class="strip-item"><span class="strip-dot"></span> Exclusividad garantizada</div>
+    <!-- Duplicate for loop -->
+    <div class="strip-item"><span class="strip-dot"></span> Productos nuevos</div>
+    <div class="strip-item"><span class="strip-dot"></span> Retapizados</div>
+    <div class="strip-item"><span class="strip-dot"></span> Restauraciones</div>
+    <div class="strip-item"><span class="strip-dot"></span> Transformaciones</div>
+    <div class="strip-item"><span class="strip-dot"></span> Innovaciones</div>
+    <div class="strip-item"><span class="strip-dot"></span> Todo sobre pedido</div>
+    <div class="strip-item"><span class="strip-dot"></span> Materiales importados</div>
+    <div class="strip-item"><span class="strip-dot"></span> Exclusividad garantizada</div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Lo que hacemos</p>
+      <h2 class="section-title">Cinco líneas de <em>servicio artesanal</em></h2>
+    </div>
+    <div class="servicios-grid reveal">
+      <div class="servicio-card">
+        <div class="servicio-num">01</div>
+        <span class="servicio-icon">🛋️</span>
+        <h3 class="servicio-name">Productos Nuevos</h3>
+        <p class="servicio-desc">Diseño y fabricación de muebles tapizados desde cero, siguiendo las especificaciones y visión de cada cliente.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-num">02</div>
+        <span class="servicio-icon">🔄</span>
+        <h3 class="servicio-name">Retapizado</h3>
+        <p class="servicio-desc">Renovamos el revestimiento de tu mueble favorito con nuevas telas y acabados, manteniendo la estructura original.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-num">03</div>
+        <span class="servicio-icon">🏛️</span>
+        <h3 class="servicio-name">Restauración</h3>
+        <p class="servicio-desc">Devolvemos la vida a piezas antiguas y únicas, respetando su esencia y recuperando su esplendor original.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-num">04</div>
+        <span class="servicio-icon">✏️</span>
+        <h3 class="servicio-name">Transformación</h3>
+        <p class="servicio-desc">Rediseñamos por completo un mueble existente para adaptarlo a los nuevos gustos, espacios o estilos del cliente.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-num">05</div>
+        <span class="servicio-icon">💡</span>
+        <h3 class="servicio-name">Innovación</h3>
+        <p class="servicio-desc">Creaciones revolucionarias que integran tecnología y diseño único: sillón cervecero, sofá vinero y más.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section id="catalogo" class="catalogo-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Nuestro catálogo</p>
+      <h2 class="section-title">Piezas <em>exclusivas</em> para cada espacio</h2>
+    </div>
+    <div class="filter-tabs reveal">
+      <button class="filter-tab active" onclick="setTab(this)">Todo</button>
+      <button class="filter-tab" onclick="setTab(this)">Sillones</button>
+      <button class="filter-tab" onclick="setTab(this)">Sofás</button>
+      <button class="filter-tab" onclick="setTab(this)">Cabeceras</button>
+      <button class="filter-tab" onclick="setTab(this)">Especiales</button>
+    </div>
+    <div class="productos-grid reveal">
+      <div class="producto-card p1">
+        <div class="producto-visual">
+          <div class="producto-bg"></div>
+          <div class="producto-pattern"></div>
+          <div class="producto-emoji">🍺</div>
+          <div class="producto-overlay">
+            <div class="producto-tag">Innovación exclusiva · Más pedido</div>
+            <h3 class="producto-name">Sillón Cervecero</h3>
+            <p class="producto-price">Desde Gs. 1.700.000</p>
+          </div>
+          <div class="producto-hover">+</div>
+        </div>
+      </div>
+      <div class="producto-card p2">
+        <div class="producto-visual">
+          <div class="producto-bg"></div>
+          <div class="producto-pattern"></div>
+          <div class="producto-emoji">🍷</div>
+          <div class="producto-overlay">
+            <div class="producto-tag">Innovación · Premium</div>
+            <h3 class="producto-name">Sofá Vinero</h3>
+            <p class="producto-price">Consultar precio</p>
+          </div>
+          <div class="producto-hover">+</div>
+        </div>
+      </div>
+      <div class="producto-card p3">
+        <div class="producto-visual">
+          <div class="producto-bg"></div>
+          <div class="producto-pattern"></div>
+          <div class="producto-emoji">🛋️</div>
+          <div class="producto-overlay">
+            <div class="producto-tag">Clásico · Sala</div>
+            <h3 class="producto-name">Sofá Clásico</h3>
+            <p class="producto-price">Desde Gs. 4.000.000</p>
+          </div>
+          <div class="producto-hover">+</div>
+        </div>
+      </div>
+      <div class="producto-card p4">
+        <div class="producto-visual">
+          <div class="producto-bg"></div>
+          <div class="producto-pattern"></div>
+          <div class="producto-emoji">🪑</div>
+          <div class="producto-overlay">
+            <div class="producto-tag">Diseño · Comedor</div>
+            <h3 class="producto-name">Silla Lounge</h3>
+            <p class="producto-price">Desde Gs. 2.000.000</p>
+          </div>
+          <div class="producto-hover">+</div>
+        </div>
+      </div>
+      <div class="producto-card p5">
+        <div class="producto-visual">
+          <div class="producto-bg"></div>
+          <div class="producto-pattern"></div>
+          <div class="producto-emoji">🛏️</div>
+          <div class="producto-overlay">
+            <div class="producto-tag">Dormitorio · Exclusivo</div>
+            <h3 class="producto-name">Cabecera Tapizada</h3>
+            <p class="producto-price">Desde Gs. 3.500.000</p>
+          </div>
+          <div class="producto-hover">+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INNOVACIONES -->
+<section id="innovaciones">
+  <div class="container">
+    <div class="innovaciones-wrap">
+      <div class="innov-cards reveal">
+        <div class="innov-card">
+          <span class="innov-icon">🍺</span>
+          <h3 class="innov-title">Sillón Cervecero Premium</h3>
+          <p class="innov-desc">Nuestro diseño más icónico, actualmente en desarrollo de su versión premium con tecnología integrada. Un concepto revolucionario que fusiona confort y entretenimiento.</p>
+          <span class="innov-badge">Próximamente Premium</span>
+        </div>
+        <div class="innov-card">
+          <span class="innov-icon">🍷</span>
+          <h3 class="innov-title">Sofá Vinero Inteligente</h3>
+          <p class="innov-desc">Sofá con exhibidor de vinos integrado e iluminación LED inteligente. Una pieza que eleva el concepto de sala de estar a una experiencia sensorial completa.</p>
+          <span class="innov-badge">Disponible</span>
+        </div>
+        <div class="innov-card">
+          <span class="innov-icon">🌸</span>
+          <h3 class="innov-title">Silla Espíritu Sintoísta</h3>
+          <p class="innov-desc">Próximo proyecto inspirado en la filosofía japonesa del Sintoísmo, fusionando diseño oriental con tapicería artesanal paraguaya.</p>
+          <span class="innov-badge">En desarrollo</span>
+        </div>
+      </div>
+      <div class="innov-text-side reveal">
+        <p class="section-label">Innovación & Diseño</p>
+        <h2 class="section-title">Donde la <em>artesanía</em> se encuentra con la tecnología</h2>
+        <p class="innov-desc-main">
+          En El Genio no solo tapizamos muebles: concebimos experiencias únicas. 
+          Cada innovación nace de entender cómo las personas viven y disfrutan 
+          sus espacios, integrando funcionalidad con un diseño que sorprende.
+        </p>
+        <a href="#contacto" class="btn-primary">Diseñar mi mueble</a>
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-num">65+</div>
+            <div class="stat-label">Años de experiencia</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Sobre pedido</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">5</div>
+            <div class="stat-label">Líneas de servicio</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALES -->
+<section id="materiales" class="materiales-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Calidad certificada</p>
+      <h2 class="section-title">Los mejores <em>materiales</em> del mercado</h2>
+    </div>
+    <div class="materiales-grid reveal">
+      <div class="material-item">
+        <div class="material-swatch sw1"></div>
+        <h4 class="material-name">Cuero Natural</h4>
+        <p class="material-type">Premium · Importado</p>
+      </div>
+      <div class="material-item">
+        <div class="material-swatch sw2"></div>
+        <h4 class="material-name">Terciopelo Estructurado</h4>
+        <p class="material-type">Tela · Nacional & Importado</p>
+      </div>
+      <div class="material-item">
+        <div class="material-swatch sw3"></div>
+        <h4 class="material-name">Lino Natural</h4>
+        <p class="material-type">Tela natural · Premium</p>
+      </div>
+      <div class="material-item">
+        <div class="material-swatch sw4"></div>
+        <h4 class="material-name">Cuero Negro Mate</h4>
+        <p class="material-type">Cuero · Importado</p>
+      </div>
+      <div class="material-item">
+        <div class="material-swatch sw5"></div>
+        <h4 class="material-name">Boucle Burdeos</h4>
+        <p class="material-type">Tela bouclé · Exclusivo</p>
+      </div>
+      <div class="material-item">
+        <div class="material-swatch sw6"></div>
+        <h4 class="material-name">Microfibra Arena</h4>
+        <p class="material-type">Alta resistencia · Nacional</p>
+      </div>
+      <div class="material-item">
+        <div class="material-swatch sw7"></div>
+        <h4 class="material-name">Tapiz Texturado</h4>
+        <p class="material-type">Tela artesanal · Premium</p>
+      </div>
+      <div class="material-item">
+        <div class="material-swatch sw8"></div>
+        <h4 class="material-name">Chenille Azul Noche</h4>
+        <p class="material-type">Tela · Importado</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Inversión</p>
+      <h2 class="section-title">Rangos de <em>precio</em> orientativos</h2>
+    </div>
+    <div class="precios-grid reveal">
+      <div class="precio-card">
+        <span class="precio-icon">🔄</span>
+        <h3 class="precio-name">Retapizados</h3>
+        <div class="precio-value">Gs. 2M+</div>
+        <p class="precio-desc">Precio base según material y tamaño</p>
+        <div class="precio-divider"></div>
+        <ul class="precio-list">
+          <li class="precio-item">Sillas individuales</li>
+          <li class="precio-item">Sillones pequeños</li>
+          <li class="precio-item">Banquetas y pufs</li>
+          <li class="precio-item">Material nacional o importado</li>
+        </ul>
+      </div>
+      <div class="precio-card featured">
+        <div class="featured-label">Más popular</div>
+        <span class="precio-icon">🛋️</span>
+        <h3 class="precio-name">Sofás & Sillones</h3>
+        <div class="precio-value">Gs. 4M – 20M</div>
+        <p class="precio-desc">Rango según modelo y complejidad</p>
+        <div class="precio-divider"></div>
+        <ul class="precio-list">
+          <li class="precio-item">Sillón cervecero desde Gs. 1.7M</li>
+          <li class="precio-item">Sofás de 2 y 3 cuerpos</li>
+          <li class="precio-item">Diseño exclusivo del cliente</li>
+          <li class="precio-item">Materiales premium incluidos</li>
+        </ul>
+      </div>
+      <div class="precio-card">
+        <span class="precio-icon">💎</span>
+        <h3 class="precio-name">Proyectos Especiales</h3>
+        <div class="precio-value">Gs. 20M – 40M</div>
+        <p class="precio-desc">Piezas únicas de alta complejidad</p>
+        <div class="precio-divider"></div>
+        <ul class="precio-list">
+          <li class="precio-item">Sofá Vinero inteligente</li>
+          <li class="precio-item">Restauraciones de antigüedades</li>
+          <li class="precio-item">Proyectos de decoración completos</li>
+          <li class="precio-item">Cuero y materiales importados</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto-section">
+  <div class="container">
+    <div class="contacto-grid">
+      <div class="contacto-info reveal">
+        <p class="section-label">Hablemos</p>
+        <h2 class="section-title">Hagamos realidad<br>tu <em>mueble ideal</em></h2>
+        <p class="contacto-desc">
+          Todos nuestros proyectos se realizan sobre pedido y a medida. 
+          Cuéntanos tu visión y nuestro equipo te asesorará para crear 
+          la pieza perfecta para tu espacio.
+        </p>
+        <div class="contacto-items">
+          <div class="contacto-item">
+            <div class="contacto-item-icon">📍</div>
+            <div class="contacto-item-text">
+              <div class="label">Dirección</div>
+              <div class="value">Dr. Ramiro Rodríguez Alcalá 1391<br>casi Ybapobo, Asunción, Paraguay</div>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <div class="contacto-item-icon">🕐</div>
+            <div class="contacto-item-text">
+              <div class="label">Horario de atención</div>
+              <div class="value">Lunes a Sábado: 6:00 – 18:00 hs</div>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <div class="contacto-item-icon">📘</div>
+            <div class="contacto-item-text">
+              <div class="label">Facebook</div>
+              <div class="value">facebook.com/elgeniopy</div>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <div class="contacto-item-icon">💬</div>
+            <div class="contacto-item-text">
+              <div class="label">WhatsApp</div>
+              <div class="value">Consultar disponibilidad por mensaje</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contacto-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre completo">
+          </div>
+          <div class="form-group">
+            <label>Teléfono / WhatsApp</label>
+            <input type="tel" placeholder="0981 000 000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tipo de servicio</label>
+          <select>
+            <option value="">Seleccioná el servicio</option>
+            <option>Producto nuevo</option>
+            <option>Retapizado</option>
+            <option>Restauración</option>
+            <option>Transformación</option>
+            <option>Innovación especial</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tipo de mueble</label>
+          <select>
+            <option value="">¿Qué mueble necesitás?</option>
+            <option>Sillón</option>
+            <option>Sofá</option>
+            <option>Silla / Sillas</option>
+            <option>Cabecera de cama</option>
+            <option>Sillón Cervecero</option>
+            <option>Sofá Vinero</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Descripción del proyecto</label>
+          <textarea placeholder="Contanos más sobre tu proyecto: colores, materiales preferidos, dimensiones, uso previsto..."></textarea>
+        </div>
+        <button class="btn-submit">Enviar solicitud de cotización →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">El <span>Genio</span></a>
+    <ul class="footer-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#innovaciones">Innovaciones</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="footer-socials">
+      <a href="https://www.facebook.com/elgeniopy/" target="_blank" class="social-btn">f</a>
+      <a href="#" class="social-btn">📷</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 Tapicería El Genio — Asunción, Paraguay. Todos los derechos reservados.</p>
+    <p class="footer-copy">Más de 65 años de trayectoria artesanal.</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/595" class="wa-float" title="Contactar por WhatsApp">💬</a>
+
+<script>
+  // Filter tabs
+  function setTab(btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Stagger children if grid
+        const children = entry.target.children;
+        Array.from(children).forEach((child, i) => {
+          child.style.transitionDelay = `${i * 0.08}s`;
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.boxShadow = '0 4px 30px rgba(28,21,16,0.1)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
